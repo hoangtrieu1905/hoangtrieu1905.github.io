@@ -4,12 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Travel — Hoang Trieu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet" />
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
-  <script data-goatcounter="https://hoangtrieu1905.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -66,7 +62,7 @@
 <section class="section">
   <div class="container">
 
-    <div class="travel-intro reveal">
+    <div class="travel-intro">
       <span class="badge">11 countries</span>
       <span class="badge badge-warm">Across 4 continents</span>
       <span class="badge">More incoming</span>
@@ -84,7 +80,7 @@
     -->
 
     <!-- Vietnam -->
-    <div class="country-section reveal">
+    <div class="country-section">
       <div class="country-header">
         <span class="country-flag">🇻🇳</span>
         <h2>Vietnam</h2>
@@ -93,10 +89,10 @@
       <div class="gallery-wrap">
         <button class="gallery-arrow prev" aria-label="Previous">&#8592;</button>
         <div class="gallery-track" id="gallery-vn">
-          <div class="gallery-slide"><img src="assets/travel/vietnam-1.jpg" alt="Vietnam 1" onerror="imgFailTravel(this,'🇻🇳')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/vietnam-2.jpg" alt="Vietnam 2" onerror="imgFailTravel(this,'🇻🇳')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/vietnam-3.jpg" alt="Vietnam 3" onerror="imgFailTravel(this,'🇻🇳')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/vietnam-4.jpg" alt="Vietnam 4" onerror="imgFailTravel(this,'🇻🇳')" /></div>
+          <div class="gallery-slide"><img src="assets/travel/vietnam-1.jpg" alt="Vietnam 1" data-flag="🇻🇳" /></div>
+          <div class="gallery-slide"><img src="assets/travel/vietnam-2.jpg" alt="Vietnam 2" data-flag="🇻🇳" /></div>
+          <div class="gallery-slide"><img src="assets/travel/vietnam-3.jpg" alt="Vietnam 3" data-flag="🇻🇳" /></div>
+          <div class="gallery-slide"><img src="assets/travel/vietnam-4.jpg" alt="Vietnam 4" data-flag="🇻🇳" /></div>
         </div>
         <button class="gallery-arrow next" aria-label="Next">&#8594;</button>
         <div class="gallery-dots"></div>
@@ -105,7 +101,7 @@
     </div>
 
     <!-- United States -->
-    <div class="country-section reveal">
+    <div class="country-section">
       <div class="country-header">
         <span class="country-flag">🇺🇸</span>
         <h2>United States</h2>
@@ -114,10 +110,10 @@
       <div class="gallery-wrap">
         <button class="gallery-arrow prev" aria-label="Previous">&#8592;</button>
         <div class="gallery-track" id="gallery-us">
-          <div class="gallery-slide"><img src="assets/travel/usa-1.jpg" alt="USA 1" onerror="imgFailTravel(this,'🇺🇸')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/usa-2.jpg" alt="USA 2" onerror="imgFailTravel(this,'🇺🇸')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/usa-3.jpg" alt="USA 3" onerror="imgFailTravel(this,'🇺🇸')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/usa-4.jpg" alt="USA 4" onerror="imgFailTravel(this,'🇺🇸')" /></div>
+          <div class="gallery-slide"><img src="assets/travel/usa-1.jpg" alt="USA 1" data-flag="🇺🇸" /></div>
+          <div class="gallery-slide"><img src="assets/travel/usa-2.jpg" alt="USA 2" data-flag="🇺🇸" /></div>
+          <div class="gallery-slide"><img src="assets/travel/usa-3.jpg" alt="USA 3" data-flag="🇺🇸" /></div>
+          <div class="gallery-slide"><img src="assets/travel/usa-4.jpg" alt="USA 4" data-flag="🇺🇸" /></div>
         </div>
         <button class="gallery-arrow next" aria-label="Next">&#8594;</button>
         <div class="gallery-dots"></div>
@@ -126,7 +122,7 @@
     </div>
 
     <!-- Hungary -->
-    <div class="country-section reveal">
+    <div class="country-section">
       <div class="country-header">
         <span class="country-flag">🇭🇺</span>
         <h2>Hungary</h2>
@@ -135,10 +131,10 @@
       <div class="gallery-wrap">
         <button class="gallery-arrow prev" aria-label="Previous">&#8592;</button>
         <div class="gallery-track" id="gallery-hu">
-          <div class="gallery-slide"><img src="assets/travel/hungary-1.jpg" alt="Hungary 1" onerror="imgFailTravel(this,'🇭🇺')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/hungary-2.jpg" alt="Hungary 2" onerror="imgFailTravel(this,'🇭🇺')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/hungary-3.jpg" alt="Hungary 3" onerror="imgFailTravel(this,'🇭🇺')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/hungary-4.jpg" alt="Hungary 4" onerror="imgFailTravel(this,'🇭🇺')" /></div>
+          <div class="gallery-slide"><img src="assets/travel/hungary-1.jpg" alt="Hungary 1" data-flag="🇭🇺" /></div>
+          <div class="gallery-slide"><img src="assets/travel/hungary-2.jpg" alt="Hungary 2" data-flag="🇭🇺" /></div>
+          <div class="gallery-slide"><img src="assets/travel/hungary-3.jpg" alt="Hungary 3" data-flag="🇭🇺" /></div>
+          <div class="gallery-slide"><img src="assets/travel/hungary-4.jpg" alt="Hungary 4" data-flag="🇭🇺" /></div>
         </div>
         <button class="gallery-arrow next" aria-label="Next">&#8594;</button>
         <div class="gallery-dots"></div>
@@ -147,7 +143,7 @@
     </div>
 
     <!-- Austria -->
-    <div class="country-section reveal">
+    <div class="country-section">
       <div class="country-header">
         <span class="country-flag">🇦🇹</span>
         <h2>Austria</h2>
@@ -156,10 +152,10 @@
       <div class="gallery-wrap">
         <button class="gallery-arrow prev" aria-label="Previous">&#8592;</button>
         <div class="gallery-track" id="gallery-at">
-          <div class="gallery-slide"><img src="assets/travel/austria-1.jpg" alt="Austria 1" onerror="imgFailTravel(this,'🇦🇹')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/austria-2.jpg" alt="Austria 2" onerror="imgFailTravel(this,'🇦🇹')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/austria-3.jpg" alt="Austria 3" onerror="imgFailTravel(this,'🇦🇹')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/austria-4.jpg" alt="Austria 4" onerror="imgFailTravel(this,'🇦🇹')" /></div>
+          <div class="gallery-slide"><img src="assets/travel/austria-1.jpg" alt="Austria 1" data-flag="🇦🇹" /></div>
+          <div class="gallery-slide"><img src="assets/travel/austria-2.jpg" alt="Austria 2" data-flag="🇦🇹" /></div>
+          <div class="gallery-slide"><img src="assets/travel/austria-3.jpg" alt="Austria 3" data-flag="🇦🇹" /></div>
+          <div class="gallery-slide"><img src="assets/travel/austria-4.jpg" alt="Austria 4" data-flag="🇦🇹" /></div>
         </div>
         <button class="gallery-arrow next" aria-label="Next">&#8594;</button>
         <div class="gallery-dots"></div>
@@ -168,7 +164,7 @@
     </div>
 
     <!-- Slovakia -->
-    <div class="country-section reveal">
+    <div class="country-section">
       <div class="country-header">
         <span class="country-flag">🇸🇰</span>
         <h2>Slovakia</h2>
@@ -177,10 +173,10 @@
       <div class="gallery-wrap">
         <button class="gallery-arrow prev" aria-label="Previous">&#8592;</button>
         <div class="gallery-track" id="gallery-sk">
-          <div class="gallery-slide"><img src="assets/travel/slovakia-1.jpg" alt="Slovakia 1" onerror="imgFailTravel(this,'🇸🇰')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/slovakia-2.jpg" alt="Slovakia 2" onerror="imgFailTravel(this,'🇸🇰')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/slovakia-3.jpg" alt="Slovakia 3" onerror="imgFailTravel(this,'🇸🇰')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/slovakia-4.jpg" alt="Slovakia 4" onerror="imgFailTravel(this,'🇸🇰')" /></div>
+          <div class="gallery-slide"><img src="assets/travel/slovakia-1.jpg" alt="Slovakia 1" data-flag="🇸🇰" /></div>
+          <div class="gallery-slide"><img src="assets/travel/slovakia-2.jpg" alt="Slovakia 2" data-flag="🇸🇰" /></div>
+          <div class="gallery-slide"><img src="assets/travel/slovakia-3.jpg" alt="Slovakia 3" data-flag="🇸🇰" /></div>
+          <div class="gallery-slide"><img src="assets/travel/slovakia-4.jpg" alt="Slovakia 4" data-flag="🇸🇰" /></div>
         </div>
         <button class="gallery-arrow next" aria-label="Next">&#8594;</button>
         <div class="gallery-dots"></div>
@@ -189,7 +185,7 @@
     </div>
 
     <!-- Germany -->
-    <div class="country-section reveal">
+    <div class="country-section">
       <div class="country-header">
         <span class="country-flag">🇩🇪</span>
         <h2>Germany</h2>
@@ -198,10 +194,10 @@
       <div class="gallery-wrap">
         <button class="gallery-arrow prev" aria-label="Previous">&#8592;</button>
         <div class="gallery-track" id="gallery-de">
-          <div class="gallery-slide"><img src="assets/travel/germany-1.jpg" alt="Germany 1" onerror="imgFailTravel(this,'🇩🇪')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/germany-2.jpg" alt="Germany 2" onerror="imgFailTravel(this,'🇩🇪')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/germany-3.jpg" alt="Germany 3" onerror="imgFailTravel(this,'🇩🇪')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/germany-4.jpg" alt="Germany 4" onerror="imgFailTravel(this,'🇩🇪')" /></div>
+          <div class="gallery-slide"><img src="assets/travel/germany-1.jpg" alt="Germany 1" data-flag="🇩🇪" /></div>
+          <div class="gallery-slide"><img src="assets/travel/germany-2.jpg" alt="Germany 2" data-flag="🇩🇪" /></div>
+          <div class="gallery-slide"><img src="assets/travel/germany-3.jpg" alt="Germany 3" data-flag="🇩🇪" /></div>
+          <div class="gallery-slide"><img src="assets/travel/germany-4.jpg" alt="Germany 4" data-flag="🇩🇪" /></div>
         </div>
         <button class="gallery-arrow next" aria-label="Next">&#8594;</button>
         <div class="gallery-dots"></div>
@@ -210,7 +206,7 @@
     </div>
 
     <!-- Belgium -->
-    <div class="country-section reveal">
+    <div class="country-section">
       <div class="country-header">
         <span class="country-flag">🇧🇪</span>
         <h2>Belgium</h2>
@@ -219,10 +215,10 @@
       <div class="gallery-wrap">
         <button class="gallery-arrow prev" aria-label="Previous">&#8592;</button>
         <div class="gallery-track" id="gallery-be">
-          <div class="gallery-slide"><img src="assets/travel/belgium-1.jpg" alt="Belgium 1" onerror="imgFailTravel(this,'🇧🇪')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/belgium-2.jpg" alt="Belgium 2" onerror="imgFailTravel(this,'🇧🇪')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/belgium-3.jpg" alt="Belgium 3" onerror="imgFailTravel(this,'🇧🇪')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/belgium-4.jpg" alt="Belgium 4" onerror="imgFailTravel(this,'🇧🇪')" /></div>
+          <div class="gallery-slide"><img src="assets/travel/belgium-1.jpg" alt="Belgium 1" data-flag="🇧🇪" /></div>
+          <div class="gallery-slide"><img src="assets/travel/belgium-2.jpg" alt="Belgium 2" data-flag="🇧🇪" /></div>
+          <div class="gallery-slide"><img src="assets/travel/belgium-3.jpg" alt="Belgium 3" data-flag="🇧🇪" /></div>
+          <div class="gallery-slide"><img src="assets/travel/belgium-4.jpg" alt="Belgium 4" data-flag="🇧🇪" /></div>
         </div>
         <button class="gallery-arrow next" aria-label="Next">&#8594;</button>
         <div class="gallery-dots"></div>
@@ -231,7 +227,7 @@
     </div>
 
     <!-- Netherlands -->
-    <div class="country-section reveal">
+    <div class="country-section">
       <div class="country-header">
         <span class="country-flag">🇳🇱</span>
         <h2>The Netherlands</h2>
@@ -240,10 +236,10 @@
       <div class="gallery-wrap">
         <button class="gallery-arrow prev" aria-label="Previous">&#8592;</button>
         <div class="gallery-track" id="gallery-nl">
-          <div class="gallery-slide"><img src="assets/travel/netherlands-1.jpg" alt="Netherlands 1" onerror="imgFailTravel(this,'🇳🇱')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/netherlands-2.jpg" alt="Netherlands 2" onerror="imgFailTravel(this,'🇳🇱')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/netherlands-3.jpg" alt="Netherlands 3" onerror="imgFailTravel(this,'🇳🇱')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/netherlands-4.jpg" alt="Netherlands 4" onerror="imgFailTravel(this,'🇳🇱')" /></div>
+          <div class="gallery-slide"><img src="assets/travel/netherlands-1.jpg" alt="Netherlands 1" data-flag="🇳🇱" /></div>
+          <div class="gallery-slide"><img src="assets/travel/netherlands-2.jpg" alt="Netherlands 2" data-flag="🇳🇱" /></div>
+          <div class="gallery-slide"><img src="assets/travel/netherlands-3.jpg" alt="Netherlands 3" data-flag="🇳🇱" /></div>
+          <div class="gallery-slide"><img src="assets/travel/netherlands-4.jpg" alt="Netherlands 4" data-flag="🇳🇱" /></div>
         </div>
         <button class="gallery-arrow next" aria-label="Next">&#8594;</button>
         <div class="gallery-dots"></div>
@@ -252,7 +248,7 @@
     </div>
 
     <!-- Slovenia -->
-    <div class="country-section reveal">
+    <div class="country-section">
       <div class="country-header">
         <span class="country-flag">🇸🇮</span>
         <h2>Slovenia</h2>
@@ -261,10 +257,10 @@
       <div class="gallery-wrap">
         <button class="gallery-arrow prev" aria-label="Previous">&#8592;</button>
         <div class="gallery-track" id="gallery-si">
-          <div class="gallery-slide"><img src="assets/travel/slovenia-1.jpg" alt="Slovenia 1" onerror="imgFailTravel(this,'🇸🇮')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/slovenia-2.jpg" alt="Slovenia 2" onerror="imgFailTravel(this,'🇸🇮')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/slovenia-3.jpg" alt="Slovenia 3" onerror="imgFailTravel(this,'🇸🇮')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/slovenia-4.jpg" alt="Slovenia 4" onerror="imgFailTravel(this,'🇸🇮')" /></div>
+          <div class="gallery-slide"><img src="assets/travel/slovenia-1.jpg" alt="Slovenia 1" data-flag="🇸🇮" /></div>
+          <div class="gallery-slide"><img src="assets/travel/slovenia-2.jpg" alt="Slovenia 2" data-flag="🇸🇮" /></div>
+          <div class="gallery-slide"><img src="assets/travel/slovenia-3.jpg" alt="Slovenia 3" data-flag="🇸🇮" /></div>
+          <div class="gallery-slide"><img src="assets/travel/slovenia-4.jpg" alt="Slovenia 4" data-flag="🇸🇮" /></div>
         </div>
         <button class="gallery-arrow next" aria-label="Next">&#8594;</button>
         <div class="gallery-dots"></div>
@@ -273,7 +269,7 @@
     </div>
 
     <!-- Italy -->
-    <div class="country-section reveal">
+    <div class="country-section">
       <div class="country-header">
         <span class="country-flag">🇮🇹</span>
         <h2>Italy</h2>
@@ -282,10 +278,10 @@
       <div class="gallery-wrap">
         <button class="gallery-arrow prev" aria-label="Previous">&#8592;</button>
         <div class="gallery-track" id="gallery-it">
-          <div class="gallery-slide"><img src="assets/travel/italy-1.jpg" alt="Italy 1" onerror="imgFailTravel(this,'🇮🇹')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/italy-2.jpg" alt="Italy 2" onerror="imgFailTravel(this,'🇮🇹')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/italy-3.jpg" alt="Italy 3" onerror="imgFailTravel(this,'🇮🇹')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/italy-4.jpg" alt="Italy 4" onerror="imgFailTravel(this,'🇮🇹')" /></div>
+          <div class="gallery-slide"><img src="assets/travel/italy-1.jpg" alt="Italy 1" data-flag="🇮🇹" /></div>
+          <div class="gallery-slide"><img src="assets/travel/italy-2.jpg" alt="Italy 2" data-flag="🇮🇹" /></div>
+          <div class="gallery-slide"><img src="assets/travel/italy-3.jpg" alt="Italy 3" data-flag="🇮🇹" /></div>
+          <div class="gallery-slide"><img src="assets/travel/italy-4.jpg" alt="Italy 4" data-flag="🇮🇹" /></div>
         </div>
         <button class="gallery-arrow next" aria-label="Next">&#8594;</button>
         <div class="gallery-dots"></div>
@@ -294,7 +290,7 @@
     </div>
 
     <!-- Greece -->
-    <div class="country-section reveal">
+    <div class="country-section">
       <div class="country-header">
         <span class="country-flag">🇬🇷</span>
         <h2>Greece</h2>
@@ -303,10 +299,10 @@
       <div class="gallery-wrap">
         <button class="gallery-arrow prev" aria-label="Previous">&#8592;</button>
         <div class="gallery-track" id="gallery-gr">
-          <div class="gallery-slide"><img src="assets/travel/greece-1.jpg" alt="Greece 1" onerror="imgFailTravel(this,'🇬🇷')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/greece-2.jpg" alt="Greece 2" onerror="imgFailTravel(this,'🇬🇷')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/greece-3.jpg" alt="Greece 3" onerror="imgFailTravel(this,'🇬🇷')" /></div>
-          <div class="gallery-slide"><img src="assets/travel/greece-4.jpg" alt="Greece 4" onerror="imgFailTravel(this,'🇬🇷')" /></div>
+          <div class="gallery-slide"><img src="assets/travel/greece-1.jpg" alt="Greece 1" data-flag="🇬🇷" /></div>
+          <div class="gallery-slide"><img src="assets/travel/greece-2.jpg" alt="Greece 2" data-flag="🇬🇷" /></div>
+          <div class="gallery-slide"><img src="assets/travel/greece-3.jpg" alt="Greece 3" data-flag="🇬🇷" /></div>
+          <div class="gallery-slide"><img src="assets/travel/greece-4.jpg" alt="Greece 4" data-flag="🇬🇷" /></div>
         </div>
         <button class="gallery-arrow next" aria-label="Next">&#8594;</button>
         <div class="gallery-dots"></div>
@@ -323,6 +319,11 @@
        <a href="mailto:hmtrieu@umd.edu">hmtrieu@umd.edu</a> &nbsp;&middot;&nbsp;
        <a href="https://www.linkedin.com/in/hoangtrieu1905/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;
        <a href="https://www.strava.com/" target="_blank" rel="noopener">Strava</a>
+    </p>
+    <p class="site-credit">
+      This website was made with assistance of Codex (Astra 6.3), with theme inspiration from
+      <a href="https://github.com/tvanicraath/hugo-theme-tkwa">Hugo TKWA</a> and
+      <a href="https://github.com/noneback/hugo-theme-spoon">Spoon</a>.
     </p>
   </div>
 </footer>
