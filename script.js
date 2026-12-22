@@ -19,11 +19,11 @@ navLinks.querySelectorAll('a').forEach(a => {
 
 // ===== Active nav link — current page =====
 (function () {
-  const page = location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    const href = a.getAttribute('href');
-    if (href === page || (page === '' && href === 'index.html')) {
-      a.classList.add('active');
+  const page = location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname;
+  navLinks.querySelectorAll('a').forEach(link => {
+    if (link.pathname === page) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
     }
   });
 })();

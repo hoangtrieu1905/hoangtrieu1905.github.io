@@ -23,7 +23,11 @@
         fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${light ? moon : sun}</svg>`;
     }
 
+    let themeTimer;
     button.addEventListener('click', () => {
+      root.classList.add('changing-theme');
+      clearTimeout(themeTimer);
+      themeTimer = setTimeout(() => root.classList.remove('changing-theme'), 400);
       root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
       updateButton();
       try {

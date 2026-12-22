@@ -59,6 +59,8 @@
   --warm-rgb: 242, 198, 102;
   --warm-pale: #382c1e;
   --border: #49393a;
+  --photo-edge: #8e7572;
+  --photo-grain: .2;
   --grain-opacity: .115;
   --grain-blend: screen;
 
@@ -100,6 +102,7 @@
   --warm-rgb: 129, 88, 14;
   --warm-pale: #faf0d6;
   --border: #e3d5cb;
+  --photo-edge: #aa9189;
   --grain-opacity: .09;
   --grain-blend: multiply;
 }
@@ -245,14 +248,41 @@ sup {
   font-size: .9375rem;
   font-weight: 500;
   color: var(--text-muted);
-  transition: color .2s, background .2s;
+  transition: color 130ms linear;
   white-space: nowrap;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--accent);
-  background: var(--accent-pale);
+/* Two slightly uneven pencil strokes underneath the top-level label. */
+.nav-links > li > a,
+.nav-links > li > .nav-link-wrap > a {
+  position: relative;
+}
+
+.nav-links > li:is(:hover, :focus-within, :has(.active)) > a::after,
+.nav-links > li:is(:hover, :focus-within, :has(.active)) > .nav-link-wrap > a::after {
+  content: "";
+  position: absolute;
+  inset: auto 9px 4px;
+  height: 5px;
+  background: var(--warm);
+  clip-path: polygon(0 49%, 23% 18%, 53% 9%, 86% 18%, 100% 36%, 62% 34%, 19% 60%,
+    85% 52%, 98% 63%, 34% 80%, 5% 100%, 10% 67%);
+  pointer-events: none;
+}
+
+.nav-links > li:has(.active) > a::after,
+.nav-links > li:has(.active) > .nav-link-wrap > a::after {
+  background: var(--action);
+}
+
+.nav-links > li:is(:hover, :focus-within) > a,
+.nav-links > li:is(:hover, :focus-within) > .nav-link-wrap > a {
+  color: var(--warm);
+}
+
+.nav-links > li:has(.active) > a,
+.nav-links > li:has(.active) > .nav-link-wrap > a {
+  color: var(--heading);
 }
 
 .nav-toggle {
@@ -420,15 +450,11 @@ sup {
   font-size: .86rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  transition: all .25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 130ms linear, border-color 130ms linear, background-color 130ms linear;
   cursor: pointer;
   border: 1px solid transparent;
   background: none;
   color: inherit;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
 }
 
 .btn-primary {
@@ -511,13 +537,6 @@ sup {
   color: var(--text-muted);
   border: 1px solid var(--border);
   letter-spacing: 0.01em;
-  transition: all .2s ease;
-}
-
-.tag:hover {
-  border-color: var(--warm);
-  color: var(--text);
-  background: var(--elevated);
 }
 
 /* ===== Image placeholder ===== */
@@ -583,27 +602,47 @@ sup {
   margin: 0 auto;
 }
 
+/* A fine outline follows the image edge without adding a mat. */
+.hero-photo,
+.curious-card-img,
+.course-card-img {
+  border: 1px solid var(--photo-edge);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+/* Confine the paper texture to the photo, below labels and above the pixels. */
+:is(.hero-photo, .curious-card-img, .course-card-img, .ldr-img-wrap, .gallery-slide) {
+  position: relative;
+  isolation: isolate;
+}
+
+:is(.hero-photo, .curious-card-img, .course-card-img, .ldr-img-wrap, .gallery-slide):not(:has(.img-placeholder))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("assets/paper.svg") repeat;
+  mix-blend-mode: soft-light;
+  opacity: var(--photo-grain);
+}
+
 .hero-photo {
   width: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-md);
-  transition: transform .4s cubic-bezier(.16, 1, .3, 1), box-shadow .4s ease, border-color .4s ease;
-  background: var(--surface-alt);
-}
-
-.hero-photo:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(var(--accent-rgb), .2);
 }
 
 .hero-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.hero-photo-caption,
+.curious-card-body h3,
+.course-term-badge {
+  font-style: italic;
+  font-weight: 400;
 }
 
 .hero-photo-caption {
@@ -738,7 +777,6 @@ sup {
   width: 1px;
   height: 44px;
   background: linear-gradient(to bottom, var(--text-muted), transparent);
-  animation: scrollPulse 2s ease-in-out infinite;
 }
 
 /* ===========================
@@ -761,69 +799,37 @@ sup {
   gap: 24px;
 }
 
-.curious-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
-}
-
-.curious-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: rgba(var(--accent-rgb), .15);
-}
-
 .curious-card-img {
   height: 220px;
-  overflow: hidden;
-  position: relative;
 }
 
 .curious-card-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.curious-card:hover .curious-card-img img {
-  transform: scale(1.03);
 }
 
 .curious-card-tag {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  font-size: .65rem;
-  font-weight: 500;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 100px;
-  background: var(--bg);
-  color: var(--warm);
-  border: 1px solid var(--border);
-  box-shadow: 0 2px 8px rgba(44, 40, 36, .03);
+  z-index: 1;
+  bottom: 10px;
+  left: 10px;
+  font-size: .75rem;
+  letter-spacing: .04em;
+  padding: 1px 10px;
+  border-radius: 3px;
+  background: rgb(25 21 22 / 80%);
+  color: #fff3e6;
 }
 
 .curious-card-body {
-  padding: 20px 24px;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
+  padding: 12px 4px 0;
 }
 
 .curious-card-body h3 {
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.25rem;
   color: var(--heading);
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 .curious-card-body p {
@@ -831,20 +837,6 @@ sup {
   color: var(--secondary);
   line-height: 1.7;
   margin: 0;
-}
-
-@keyframes scrollPulse {
-
-  0%,
-  100% {
-    opacity: .35;
-    transform: scaleY(1);
-  }
-
-  50% {
-    opacity: .9;
-    transform: scaleY(1.05);
-  }
 }
 
 /* Research Timeline */
@@ -906,13 +898,6 @@ sup {
   border-radius: var(--radius);
   padding: 24px 28px;
   box-shadow: var(--shadow);
-  transition: transform .4s cubic-bezier(.16, 1, .3, 1), box-shadow .4s ease, border-color .4s ease;
-}
-
-.tl-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-  border-color: rgba(var(--warm-rgb), .2);
 }
 
 .tl-card.star {
@@ -978,6 +963,94 @@ sup {
   list-style: disc;
 }
 
+/* The application guide retains its separate timeline layout. */
+.research-journal {
+  padding-left: 0;
+}
+
+.research-journal::before {
+  display: none;
+}
+
+.research-journal .tl-item {
+  margin: 0;
+  gap: 1.5rem;
+  padding: 0 0 2rem 1.5rem;
+  border-left: 1px solid var(--border);
+  transition: border-color 160ms linear;
+}
+
+.research-journal .tl-item:last-child {
+  padding-bottom: 0;
+}
+
+.research-journal .tl-item::before {
+  left: -4px;
+  top: .5rem;
+  width: 7px;
+  height: 7px;
+  background: var(--bg);
+  border: 2px solid var(--warm);
+  transition: background-color 160ms linear;
+}
+
+.research-journal .tl-year {
+  padding-top: 0;
+  line-height: 1.65;
+  color: var(--warm);
+}
+
+.research-journal .tl-card {
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.research-journal .tl-item:not(:last-child) .tl-card {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.research-journal h3 {
+  font-size: 1.25rem;
+  color: var(--heading);
+  transition: color 160ms linear;
+}
+
+.research-journal .tl-affil {
+  color: var(--warm);
+  font-style: italic;
+}
+
+.research-journal .tl-card p:not(.tl-affil) {
+  color: var(--secondary);
+  font-size: 1rem;
+}
+
+@media (hover: hover) {
+  .research-journal .tl-item:hover {
+    border-color: var(--warm);
+  }
+
+  .research-journal .tl-item:hover::before {
+    background: var(--warm);
+  }
+
+  .research-journal .tl-item:hover h3 {
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 640px) {
+  .research-journal .tl-item {
+    gap: .25rem;
+    padding-left: 1rem;
+  }
+}
+
 /* Course Cards */
 .courses-grid {
   display: grid;
@@ -985,49 +1058,24 @@ sup {
   gap: 32px;
 }
 
-.course-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: transform .4s cubic-bezier(.16, 1, .3, 1), box-shadow .4s ease, border-color .4s ease;
-}
-
-.course-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-3px);
-  border-color: rgba(var(--warm-rgb), .2);
-}
-
 .course-card-img {
   height: 160px;
-  overflow: hidden;
-  position: relative;
 }
 
 .course-card-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .4s cubic-bezier(.16, 1, .3, 1);
-}
-
-.course-card:hover .course-card-img img {
-  transform: scale(1.03);
 }
 
 .course-card-body {
-  padding: 22px 24px 24px;
+  padding: 12px 4px 0;
 }
 
 .course-term-badge {
-  font-size: .7rem;
-  font-weight: 500;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-size: .9375rem;
   color: var(--warm);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .course-card h3 {
@@ -1995,20 +2043,19 @@ footer a:hover {
   padding: 8px;
   color: var(--text-muted);
   font-size: 0.65rem;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease, background 0.2s ease;
+  transition: color 120ms linear;
   border-radius: 6px;
 }
 
 .nav-arrow-toggle:hover {
-  color: var(--accent);
-  background: var(--accent-pale);
+  color: var(--warm);
 }
 
 /* First-Level Dropdown Container */
 .dropdown-menu {
   position: absolute;
   top: 100%;
-  left: 0;
+  right: 0;
   z-index: 300;
   display: block;
   min-width: 220px;
@@ -2020,8 +2067,7 @@ footer a:hover {
   margin-top: 2px;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+  transition: opacity 100ms linear, visibility 100ms;
 }
 
 /* First-Level Dropdown Items */
@@ -2032,16 +2078,13 @@ footer a:hover {
   font-weight: 500;
   color: var(--text);
   border-radius: 0;
-  transition: all 0.2s ease;
+  transition: color 120ms linear;
   white-space: nowrap;
 }
 
 .dropdown-menu a:hover,
 .dropdown-menu a.active {
-  color: var(--accent);
-  background: var(--accent-pale);
-  padding-left: 22px;
-  /* Smooth sliding text reveal */
+  color: var(--warm);
 }
 
 /* Second-Level Sub-Dropdown Container (PhD Application Tips Submenu) */
@@ -2068,9 +2111,7 @@ footer a:hover {
   /* Smooth hover bridge overlap (left side) */
   opacity: 0;
   visibility: hidden;
-  transform: translateX(-10px);
-  /* Slide from left */
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+  transition: opacity 100ms linear, visibility 100ms;
 }
 
 /* Second-level Submenu Items */
@@ -2080,32 +2121,28 @@ footer a:hover {
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-muted);
-  transition: all 0.2s ease;
+  transition: color 120ms linear;
   white-space: nowrap;
 }
 
 .submenu-menu a:hover,
 .submenu-menu a.active {
-  color: var(--accent);
-  background: var(--accent-pale);
-  padding-left: 22px;
+  color: var(--warm);
 }
 
 /* Desktop Hover Triggers & Interactive Bridge */
 @media (min-width: 801px) {
 
   /* Reveal first dropdown level */
-  .nav-dropdown:hover>.dropdown-menu {
+  .nav-dropdown:is(:hover, :focus-within)>.dropdown-menu {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
   }
 
   /* Reveal second dropdown level */
-  .nav-submenu:hover>.submenu-menu {
+  .nav-submenu:is(:hover, :focus-within)>.submenu-menu {
     opacity: 1;
     visibility: visible;
-    transform: translateX(0);
   }
 
   /* Interactive hover bridges - prevents mouseleave triggers in gaps */
@@ -2129,35 +2166,13 @@ footer a:hover {
     background: transparent;
   }
 
-  /* Styling helper for main nav item wrapper on desktop */
-  .nav-links>li>.nav-link-wrap {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 14px;
-    border-radius: 8px;
+  .nav-links > li > .nav-link-wrap {
     color: var(--text-muted);
-    transition: color .2s, background .2s;
-    gap: 4px;
+    gap: 0;
   }
 
-  .nav-links>li>.nav-link-wrap a {
-    padding: 0 !important;
-    background: transparent !important;
-    color: inherit !important;
-  }
-
-  /* Hover highlights the entire wrapper (including chevron) on desktop */
-  .nav-links>li>.nav-link-wrap:hover,
-  .nav-links>li.nav-dropdown:hover>.nav-link-wrap,
-  .nav-links>li>.nav-link-wrap.active {
-    color: var(--accent);
-    background: var(--accent-pale);
-  }
-
-  /* Highlight parent wrapper if child is active */
-  .nav-links>li.nav-dropdown:has(.active)>.nav-link-wrap {
-    color: var(--accent);
-    background: var(--accent-pale);
+  .nav-links > li > .nav-link-wrap > a {
+    padding-right: 5px;
   }
 
   /* Dropdown sub-menu item wrapper ("PhD Application Tips") on desktop */
@@ -2169,7 +2184,7 @@ footer a:hover {
     font-size: 0.84rem;
     font-weight: 500;
     color: var(--text);
-    transition: all 0.2s ease;
+    transition: color 120ms linear;
     cursor: pointer;
   }
 
@@ -2179,12 +2194,10 @@ footer a:hover {
     color: inherit !important;
   }
 
+  .dropdown-menu .nav-submenu:has(.active)>.nav-link-wrap,
   .dropdown-menu .nav-submenu>.nav-link-wrap:hover,
   .dropdown-menu .nav-submenu:hover>.nav-link-wrap {
-    color: var(--accent);
-    background: var(--accent-pale);
-    padding-left: 22px;
-    /* Matches dropdown-menu a:hover text slide */
+    color: var(--warm);
   }
 
   /* Render chevrons cleanly on desktop as non-interactive symbols */
@@ -2215,7 +2228,6 @@ footer a:hover {
   }
 
   .nav-link-wrap a {
-    flex-grow: 1;
     display: block;
   }
 
@@ -2959,4 +2971,23 @@ footer a:hover {
   display: block;
   margin: 28px auto;
   /* Adds 28px space above/below and centers the image */
+}
+
+/* Change the page lighting only when the reader requests a new theme. */
+@media (prefers-reduced-motion: no-preference) {
+  html.changing-theme,
+  .changing-theme :is(body, #navbar, footer, .section, h1, h2, h3, p, strong, a, button, span, .hero-status-item, .tl-year) {
+    transition: color 380ms linear, background-color 380ms linear, border-color 380ms linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
