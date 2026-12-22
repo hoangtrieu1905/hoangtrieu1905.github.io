@@ -5,14 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leadership — Hoang Trieu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,300..700&display=swap"
-    rel="stylesheet" />
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
-  <script data-goatcounter="https://hoangtrieu1905.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
 </head>
 
 <body>
@@ -70,9 +64,9 @@
     <div class="container">
 
       <!-- SI Leader / TA -->
-      <div class="leadership-item reveal">
+      <div class="leadership-item">
         <div class="ldr-img-wrap">
-          <img src="assets/tutor.jpg" alt="Tutoring & Teaching" class="ldr-img"
+          <img fetchpriority="high" src="assets/tutor.jpg" alt="Tutoring & Teaching" class="ldr-img"
             onerror="imgFailLdr(this)" />
           <div class="ldr-img-placeholder">
             <svg viewBox="0 0 24 24">
@@ -125,9 +119,9 @@
       </div>
 
       <!-- International Student Ambassador -->
-      <div class="leadership-item reveal">
+      <div class="leadership-item">
         <div class="ldr-img-wrap">
-          <img src="assets/ambassador.jpg" alt="International Student Ambassador" class="ldr-img"
+          <img loading="lazy" decoding="async" src="assets/ambassador.jpg" alt="International Student Ambassador" class="ldr-img"
             onerror="imgFailLdr(this)" />
           <div class="ldr-img-placeholder">
             <svg viewBox="0 0 24 24">
@@ -154,9 +148,9 @@
       </div>
 
       <!-- Program Lead Coordinator -->
-      <div class="leadership-item reveal">
+      <div class="leadership-item">
         <div class="ldr-img-wrap">
-          <img src="assets/coordinator.jpg" alt="Program Lead Coordinator" class="ldr-img"
+          <img loading="lazy" decoding="async" src="assets/coordinator.jpg" alt="Program Lead Coordinator" class="ldr-img"
             onerror="imgFailLdr(this)" />
           <div class="ldr-img-placeholder">
             <svg viewBox="0 0 24 24">
@@ -188,9 +182,9 @@
       </div>
 
       <!-- College App Consulting -->
-      <div class="leadership-item reveal">
+      <div class="leadership-item">
         <div class="ldr-img-wrap">
-          <img src="assets/consulting.jpg" alt="College App Consulting" class="ldr-img"
+          <img loading="lazy" decoding="async" src="assets/consulting.jpg" alt="College App Consulting" class="ldr-img"
             onerror="imgFailLdr(this)" />
           <div class="ldr-img-placeholder">
             <svg viewBox="0 0 24 24">
@@ -227,6 +221,11 @@
       <p>&copy; 2026 Hoang Trieu &nbsp;&middot;&nbsp;
         <a href="mailto:hmtrieu@umd.edu">hmtrieu@umd.edu</a> &nbsp;&middot;&nbsp;
         <a href="https://www.linkedin.com/in/hoangtrieu1905/" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+      <p class="site-credit">
+        This website was made with assistance of Codex (Astra 6.3), with theme inspiration from
+        <a href="https://github.com/tvanicraath/hugo-theme-tkwa">Hugo TKWA</a> and
+        <a href="https://github.com/noneback/hugo-theme-spoon">Spoon</a>.
       </p>
     </div>
   </footer>

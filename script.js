@@ -28,27 +28,15 @@ navLinks.querySelectorAll('a').forEach(a => {
   });
 })();
 
-// ===== Reveal on scroll =====
-(function () {
-  const els = document.querySelectorAll('.reveal');
-  if (!els.length) return;
-
-  // Fallback if IntersectionObserver is not supported
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(el => el.classList.add('visible'));
-    return;
-  }
-
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.07 });
-  els.forEach(el => io.observe(el));
-})();
+// Keep analytics off the critical path and skip local previews.
+if (location.hostname === 'hoangtrieu1905.github.io') {
+  window.addEventListener('load', () => {
+    const counter = document.createElement('script');
+    counter.dataset.goatcounter = 'https://hoangtrieu1905.goatcounter.com/count';
+    counter.src = 'https://gc.zgo.at/count.js';
+    document.head.append(counter);
+  }, { once: true });
+}
 
 // ===== Image placeholders =====
 function imgFail(el, initials) {
@@ -56,7 +44,7 @@ function imgFail(el, initials) {
   el.style.display = 'none';
   const ph = document.createElement('div');
   ph.className = 'img-placeholder';
-  ph.style.cssText = 'font-family:var(--serif);font-size:3rem;font-weight:600;background:var(--accent);color:#fff;border-radius:50%;';
+  ph.style.cssText = 'font-family:var(--serif);font-size:3rem;font-weight:600;background:var(--action);color:#fff;border-radius:50%;';
   ph.textContent = initials;
   el.parentNode.insertBefore(ph, el.nextSibling);
 }
@@ -74,13 +62,12 @@ function imgFailCourse(el, icon, name) {
   el.parentNode.insertBefore(ph, el.nextSibling);
 }
 
-function imgFailTravel(el, flag) {
-  el.onerror = null;
+function imgFailTravel(el) {
   el.style.display = 'none';
   const ph = document.createElement('div');
   ph.className = 'img-placeholder';
   ph.innerHTML = `
-    <div style="font-size:3rem;line-height:1;">${flag}</div>
+    <div style="font-size:3rem;line-height:1;">${el.dataset.flag}</div>
     <div class="ph-hint">Add a photo here</div>
   `;
   el.parentNode.insertBefore(ph, el.nextSibling);
@@ -106,6 +93,15 @@ function imgFailLdr(el) {
 
     const slides = track.querySelectorAll('.gallery-slide');
     const slideCount = slides.length;
+
+    // Missing photos may have finished loading before the gallery initializes.
+    track.querySelectorAll('img[data-flag]').forEach(img => {
+      if (img.complete) {
+        if (!img.naturalWidth) imgFailTravel(img);
+      } else {
+        img.addEventListener('error', () => imgFailTravel(img), { once: true });
+      }
+    });
 
     // Build dots
     slides.forEach((_, i) => {

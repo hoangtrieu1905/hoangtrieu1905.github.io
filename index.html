@@ -5,14 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hoang Trieu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,300..700&display=swap"
-    rel="stylesheet" />
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css" />
-  <script data-goatcounter="https://hoangtrieu1905.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
 </head>
 
 <body>
@@ -69,14 +63,6 @@
   <!-- ===== Hero ===== -->
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-photo-box">
-        <div class="hero-photo">
-          <img class="crop-top" src="assets/profile2.jpg" alt="Hoang Trieu" onerror="imgFail(this,'HT')" />
-        </div>
-        <div class="hero-photo-caption">
-          2026 Outstanding Undergrad Research Award &middot; MAA Illinois
-        </div>
-      </div>
       <div class="hero-text">
         <p class="hero-greeting">I'M GLAD YOU ARE HERE!</p>
         <h1 class="hero-headline">Hoang Trieu</h1>
@@ -92,10 +78,10 @@
           </div>
         </div>
         <div class="hero-tags">
-          <span class="tag">Applied Mathematics</span>
-          <span class="tag">Scientific Computation</span>
-          <span class="tag">Pi Mu Epsilon</span>
-          <span class="tag">Vietnam</span>
+          <span>Applied Mathematics</span> &middot;
+          <span>Scientific Computation</span> &middot;
+          <span>Pi Mu Epsilon</span> &middot;
+          <span>Vietnam</span>
         </div>
         <div class="hero-cta">
           <a href="cv.html" class="btn btn-primary">View CV</a>
@@ -104,11 +90,19 @@
           <a href="leadership.html" class="btn btn-outlined">Leadership</a>
         </div>
       </div>
+      <div class="hero-photo-box">
+        <div class="hero-photo">
+          <img fetchpriority="high" class="crop-top" src="assets/profile2.jpg" alt="Hoang Trieu" onerror="imgFail(this,'HT')" />
+        </div>
+        <div class="hero-photo-caption">
+          2026 Outstanding Undergrad Research Award &middot; MAA Illinois
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ===== Things That Keep Me Curious ===== -->
-  <section class="section section-curious reveal">
+  <section class="section section-curious">
     <div class="container">
       <div class="curious-header">
         <h2 class="section-title">Beyond Maths</h2>
@@ -119,7 +113,7 @@
         <!-- BSM Card -->
         <div class="curious-card">
           <div class="curious-card-img">
-            <img src="assets/profile4.jpg" alt="Budapest parliament and Danube" onerror="imgFail(this,'BSM')" />
+            <img loading="lazy" decoding="async" src="assets/profile4.jpg" alt="Budapest parliament and Danube" onerror="imgFail(this,'BSM')" />
             <span class="curious-card-tag">Mathematics</span>
           </div>
           <div class="curious-card-body">
@@ -132,7 +126,7 @@
         <!-- Slovakia Card -->
         <div class="curious-card">
           <div class="curious-card-img">
-            <img src="assets/profile1.jpg" alt="Hiking in High Tatras, Slovakia" onerror="imgFail(this,'SK')" />
+            <img loading="lazy" decoding="async" src="assets/profile1.jpg" alt="Hiking in High Tatras, Slovakia" onerror="imgFail(this,'SK')" />
             <span class="curious-card-tag">Travel</span>
           </div>
           <div class="curious-card-body">
@@ -145,7 +139,7 @@
         <!-- Ducks Card -->
         <div class="curious-card">
           <div class="curious-card-img">
-            <img src="assets/profile3.jpg" alt="Curious ducks swimming in a golden pond" onerror="imgFail(this,'🦆')" />
+            <img loading="lazy" decoding="async" src="assets/profile3.jpg" alt="Curious ducks swimming in a golden pond" onerror="imgFail(this,'🦆')" />
             <span class="curious-card-tag">Small Joys</span>
           </div>
           <div class="curious-card-body">
@@ -158,7 +152,7 @@
         <!-- Community Card -->
         <div class="curious-card">
           <div class="curious-card-img">
-            <img src="assets/profile5.jpg" alt="Hoang with academic colleagues" onerror="imgFail(this,'SI')" />
+            <img loading="lazy" decoding="async" src="assets/profile5.jpg" alt="Hoang with academic colleagues" onerror="imgFail(this,'SI')" />
             <span class="curious-card-tag">Community</span>
           </div>
           <div class="curious-card-body">
@@ -182,7 +176,7 @@
 
       <div class="timeline">
 
-        <div class="tl-item future reveal">
+        <div class="tl-item future">
           <div class="tl-year">2027+</div>
           <div class="tl-card star">
             <h3>Open to What Comes Next</h3>
@@ -197,7 +191,7 @@
           </div>
         </div>
 
-        <div class="tl-item reveal">
+        <div class="tl-item">
           <div class="tl-year">2026</div>
           <div class="tl-card">
             <h3>Bound States in the Continuum</h3>
@@ -212,7 +206,7 @@
           </div>
         </div>
 
-        <div class="tl-item reveal">
+        <div class="tl-item">
           <div class="tl-year">2025</div>
           <div class="tl-card star">
             <h3>Closed Combinatorial &amp; Trigonometric Expansion of (1&minus;&zeta;<sub>p</sub>)<sup>n</sup></h3>
@@ -233,7 +227,7 @@
           </div>
         </div>
 
-        <div class="tl-item reveal">
+        <div class="tl-item">
           <div class="tl-year">2024</div>
           <div class="tl-card star">
             <h3>C-RCWA Numerical Method for Electro-optics</h3>
@@ -255,7 +249,7 @@
           </div>
         </div>
 
-        <div class="tl-item reveal">
+        <div class="tl-item">
           <div class="tl-year">2023</div>
           <div class="tl-card">
             <h3>Differential Equations for Mechanics</h3>
@@ -282,9 +276,9 @@
 
       <div class="courses-grid">
 
-        <div class="course-card reveal">
+        <div class="course-card">
           <div class="course-card-img">
-            <img src="assets/courses/quantum-photonics.jpg" alt="Quantum Photonics"
+            <img loading="lazy" decoding="async" src="assets/courses/quantum-photonics.jpg" alt="Quantum Photonics"
               onerror="imgFailCourse(this,'🔬','Quantum Photonics')" />
           </div>
           <div class="course-card-body">
@@ -298,9 +292,9 @@
           </div>
         </div>
 
-        <div class="course-card reveal">
+        <div class="course-card">
           <div class="course-card-img">
-            <img src="assets/courses/functional-analysis.jpg" alt="Functional Analysis"
+            <img loading="lazy" decoding="async" src="assets/courses/functional-analysis.jpg" alt="Functional Analysis"
               onerror="imgFailCourse(this,'∞','Functional Analysis')" />
           </div>
           <div class="course-card-body">
@@ -315,9 +309,9 @@
           </div>
         </div>
 
-        <div class="course-card reveal">
+        <div class="course-card">
           <div class="course-card-img">
-            <img src="assets/courses/physics-em.jpg" alt="Physics II — Electromagnetics"
+            <img loading="lazy" decoding="async" src="assets/courses/physics-em.jpg" alt="Physics II — Electromagnetics"
               onerror="imgFailCourse(this,'⚡','Electromagnetics')" />
           </div>
           <div class="course-card-body">
@@ -331,9 +325,9 @@
           </div>
         </div>
 
-        <div class="course-card reveal">
+        <div class="course-card">
           <div class="course-card-img">
-            <img src="assets/courses/topology.jpg" alt="Topology" onerror="imgFailCourse(this,'⭕','Topology')" />
+            <img loading="lazy" decoding="async" src="assets/courses/topology.jpg" alt="Topology" onerror="imgFailCourse(this,'⭕','Topology')" />
           </div>
           <div class="course-card-body">
             <div class="course-term-badge">Spring 2025 &middot; Budapest</div>
@@ -347,9 +341,9 @@
           </div>
         </div>
 
-        <div class="course-card reveal">
+        <div class="course-card">
           <div class="course-card-img">
-            <img src="assets/courses/analysis.jpg" alt="Analysis" onerror="imgFailCourse(this,'ε','Analysis')" />
+            <img loading="lazy" decoding="async" src="assets/courses/analysis.jpg" alt="Analysis" onerror="imgFailCourse(this,'ε','Analysis')" />
           </div>
           <div class="course-card-body">
             <div class="course-term-badge">Spring 2025 &middot; Budapest Semester</div>
@@ -362,9 +356,9 @@
           </div>
         </div>
 
-        <div class="course-card reveal">
+        <div class="course-card">
           <div class="course-card-img">
-            <img src="assets/courses/deep-learning.jpg" alt="Deep Learning"
+            <img loading="lazy" decoding="async" src="assets/courses/deep-learning.jpg" alt="Deep Learning"
               onerror="imgFailCourse(this,'🧠','Deep Learning')" />
           </div>
           <div class="course-card-body">
@@ -378,9 +372,9 @@
           </div>
         </div>
 
-        <div class="course-card reveal">
+        <div class="course-card">
           <div class="course-card-img">
-            <img src="assets/courses/combinatorics.jpg" alt="Combinatorics"
+            <img loading="lazy" decoding="async" src="assets/courses/combinatorics.jpg" alt="Combinatorics"
               onerror="imgFailCourse(this,'∑','Combinatorics')" />
           </div>
           <div class="course-card-body">
@@ -395,9 +389,9 @@
           </div>
         </div>
 
-        <div class="course-card reveal">
+        <div class="course-card">
           <div class="course-card-img">
-            <img src="assets/courses/linear-algebra.jpg" alt="Linear Algebra"
+            <img loading="lazy" decoding="async" src="assets/courses/linear-algebra.jpg" alt="Linear Algebra"
               onerror="imgFailCourse(this,'⬜','Linear Algebra')" />
           </div>
           <div class="course-card-body">
@@ -436,6 +430,11 @@
       <p>&copy; 2026 Hoang Trieu &nbsp;&middot;&nbsp;
         <a href="mailto:hmtrieu@umd.edu">hmtrieu@umd.edu</a> &nbsp;&middot;&nbsp;
         <a href="https://www.linkedin.com/in/hoangtrieu1905/" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+      <p class="site-credit">
+        This website was made with assistance of Codex (Astra 6.3), with theme inspiration from
+        <a href="https://github.com/tvanicraath/hugo-theme-tkwa">Hugo TKWA</a> and
+        <a href="https://github.com/noneback/hugo-theme-spoon">Spoon</a>.
       </p>
     </div>
   </footer>
